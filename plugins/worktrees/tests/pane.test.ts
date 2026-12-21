@@ -88,6 +88,21 @@ for (const surface of SURFACES) {
       expect(seen.toasts).toEqual(['Removed feature/old, freeing about 391 MB. The branch feature/old is kept.'])
     })
 
+    test('a removed worktree’s size comes off the total and off the main worktree it lay in', async ($, on) => {
+      const { run, pane, clock } = await boot($, on, surface)
+      await run()
+      const ui = await pane(60)
+      expect(await ui.find({ text: '3.0 GB' })).toBeDefined()
+      await ui.press({ key: `remove:${OLD}` })
+      await ui.press({ key: `confirm:${OLD}` })
+      await clock.settle()
+      expect(await ui.find({ key: `row:${OLD}` })).toBeUndefined()
+      // du counted the main folder with feature/old inside: its own size is what it was, and the total is 391 MB less.
+      expect(await ui.find({ text: '2.6 GB' })).toBeDefined()
+      expect(await ui.find({ text: '781 MB' })).toBeUndefined()
+      expect(await ui.find({ text: '4 worktrees · none stale' })).toBeDefined()
+    })
+
     test('a worktree with changes and a live session warns, and removes with --force', async ($, on) => {
       const { run, pane, changes } = await boot($, on, surface)
       await run()

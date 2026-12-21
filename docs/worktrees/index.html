@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>worktrees · Which git worktrees can I delete? · Claude Code mod</title>
+  <meta name="description" content="worktrees is a free, open-source Claude Code mod: /worktree lists every git worktree of the repo with how stale it is, its size and who's using it, and removes it safely.">
+  <meta name="keywords" content="Claude Code, git worktree, worktrees, git worktree remove, git worktree prune, disk space, stale branches, cleanup, Claude Code plugin">
+  <meta name="author" content="Aseem Upadhyay">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:title" content="worktrees · Which of these worktrees can I delete?">
+  <meta property="og:site_name" content="Quality of Life Mods">
+  <meta property="og:description" content="Every git worktree of the repo in one pane of Claude Code: how stale each is, what it takes on disk, which ones a Claude session is using, and a Remove that asks first and keeps the branch. Free, open source, and all local.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://qolmods.dev/worktrees/">
+  <meta property="og:image" content="https://qolmods.dev/assets/worktrees/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="worktrees: Which of these worktrees can I delete? The pane for my-app: 13.5 GB in a bar colored by staleness, 7 worktrees, 2 stale, 7.1 GB to reclaim, then spike/graphql, very stale, 4.2 GB; feature/rate-limit, stale, 2.9 GB; checkout-redesign, in use, 2.4 GB; and claude/upload-retries, you're here, 1.3 GB.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="worktrees · Which of these worktrees can I delete?">
+  <meta name="twitter:description" content="Every git worktree of the repo in one pane of Claude Code: how stale each is, what it takes on disk, which ones a Claude session is using, and a Remove that asks first and keeps the branch. Free, open source, and all local.">
+  <meta name="twitter:image" content="https://qolmods.dev/assets/worktrees/og.png">
+  <meta name="twitter:image:alt" content="worktrees: Which of these worktrees can I delete? The pane for my-app: 13.5 GB in a bar colored by staleness, 7 worktrees, 2 stale, 7.1 GB to reclaim, then spike/graphql, very stale, 4.2 GB; feature/rate-limit, stale, 2.9 GB; checkout-redesign, in use, 2.4 GB; and claude/upload-retries, you're here, 1.3 GB.">
+  <link rel="canonical" href="https://qolmods.dev/worktrees/">
+  <meta name="theme-color" content="#D97757">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Quality of Life Mods",
+        "alternateName": "qol-mods",
+        "url": "https://qolmods.dev/",
+        "@id": "https://qolmods.dev/#website",
+        "description": "Free, open-source mods that make Claude Code even better.",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Person",
+          "name": "Aseem Upadhyay",
+          "url": "https://github.com/aseem-upadhyay"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Quality of Life Mods",
+            "item": "https://qolmods.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "worktrees",
+            "item": "https://qolmods.dev/worktrees/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "worktrees",
+        "description": "A Claude Code mod that lists every git worktree of the repo in a pane: how stale each is, how much disk it takes, which ones a Claude session is using, and a button to remove the ones you're done with, keeping their branches.",
+        "url": "https://qolmods.dev/worktrees/",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Claude Code plugin",
+        "operatingSystem": "macOS, Linux",
+        "softwareVersion": "0.1.1",
+        "image": "https://qolmods.dev/assets/worktrees/og.png",
+        "license": "https://github.com/aseem-upadhyay/qol-mods/blob/main/LICENSE",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Aseem Upadhyay",
+          "url": "https://github.com/aseem-upadhyay"
+        },
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@id": "https://qolmods.dev/#website"
+        },
+        "installUrl": "https://qolmods.dev/worktrees/#install",
+        "codeRepository": "https://github.com/aseem-upadhyay/qol-mods/tree/main/plugins/worktrees",
+        "screenshot": [
+          "https://qolmods.dev/assets/worktrees/preview-desktop.svg",
+          "https://qolmods.dev/assets/worktrees/preview-cli.svg",
+          "https://qolmods.dev/assets/worktrees/preview-remove.svg"
+        ],
+        "featureList": [
+          "Every git worktree of the repo in one pane, opened with /worktree",
+          "How stale each is, from its last commit, its last uncommitted edit and its last Claude session",
+          "Each folder's size on disk, a total, and how much of it is in stale worktrees",
+          "Which worktrees a Claude Code session is running in right now",
+          "Remove asks first and runs git worktree remove, so the branch and its commits stay",
+          "Prune for worktrees whose folders were deleted by hand",
+          "All local: it runs git, du and lsof on your machine"
+        ],
+        "softwareRequirements": "Claude Code, git; optional: lsof"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="crumbs">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">◆</span> qol-mods</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a class="crumb-here brand" href="#top" aria-current="page">worktrees</a>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#benefits">Why</a>
+        <a href="#remove">Remove</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/aseem-upadhyay/qol-mods/releases?q=worktrees&amp;expanded=true">Changelog</a>
+        <a class="nav-gh" href="https://github.com/aseem-upadhyay/qol-mods/tree/main/plugins/worktrees">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <a class="release" href="https://github.com/aseem-upadhyay/qol-mods/releases/tag/worktrees-v0.1.1"><span class="release-tag">v0.1.1</span> worktrees is out: every worktree of the repo in one pane <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">A mod for Claude Code</p>
+        <h1>Which of these worktrees<br><span class="accent">can I delete?</span></h1>
+        <p class="lede">Type <code>/worktree</code> and every git worktree of the repo is in one pane: how stale each is, what it takes on disk, and which ones a Claude session is using. Remove asks first, and the branch stays.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#install">Install in one command</a>
+          <a class="btn btn-ghost" href="https://github.com/aseem-upadhyay/qol-mods/tree/main/plugins/worktrees">View on GitHub</a>
+        </div>
+        <ul class="trust" aria-label="At a glance">
+          <li><span aria-hidden="true">🌳</span> Every worktree, one pane</li>
+          <li><span aria-hidden="true">🔒</span> All local</li>
+          <li><span aria-hidden="true">🖥️</span> Terminal and desktop app</li>
+        </ul>
+
+        <figure class="shot shot-hero" data-tabs>
+          <div class="tabs" role="tablist" aria-label="Preview">
+            <button role="tab" aria-selected="true" aria-controls="wt-desktop" id="wt-desktop-tab">In the desktop app</button>
+            <button role="tab" aria-selected="false" aria-controls="wt-cli" id="wt-cli-tab" tabindex="-1">/worktree in the terminal</button>
+          </div>
+          <div class="shot-frame">
+            <img role="tabpanel" id="wt-desktop" aria-labelledby="wt-desktop-tab" src="../assets/worktrees/preview-desktop.svg" width="945" height="762" alt="The Claude desktop app. On the left Claude is at work in a worktree, running the tests. Docked on the right, the worktrees pane for my-app: 13.5 GB in a bar split by worktree and colored by staleness, and 7 worktrees, 2 stale, 7.1 GB to reclaim. Then each worktree with a dot, its size and a Remove button: main, the main worktree, 1.8 GB; old-experiment, folder missing; spike/graphql, very stale, 3 months ago, 12 changes, 4.2 GB; feature/rate-limit, stale, 3 weeks ago, 2.9 GB, opened to show its path, its last commit and Claude session, and that it is clean with its remote branch deleted; fix/flaky-cart-test, idle, 940 MB; checkout-redesign, in use by another Claude session, 2.4 GB; and claude/upload-retries, marked you're here, 1.3 GB. Below: Refresh, By size and Prune 1.">
+            <img role="tabpanel" id="wt-cli" class="shot-narrow" aria-labelledby="wt-cli-tab" src="../assets/worktrees/preview-cli.svg" width="582" height="760" hidden alt="A Claude Code terminal after /worktree. Above the prompt, the pane: my-app, 13.5 GB, a bar of where the disk goes colored by staleness, and 7 worktrees, 2 stale, 7.1 GB to reclaim. Then a worktree every two lines, with a colored dot, its size, and what matters: main, the main worktree, active 5h ago; old-experiment, folder missing; spike/graphql, very stale, 3mo ago, 12 changes, 3 ahead, 4.2 GB; feature/rate-limit, stale, 3w ago, 2.9 GB; fix/flaky-cart-test, idle, 6d ago; checkout-redesign, in use, 7 changes; claude/upload-retries, you're here, 4 changes. Remove is at the end of each line that can go, and r: Refresh, s: By size and p: Prune 1 are under the list.">
+          </div>
+          <figcaption>The repo is made up. Every pane is drawn by the mod's own code.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="together" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <h2 id="benefits-title">Why you'll want it</h2>
+        <p class="section-lede">A worktree per task, per parallel session, per experiment: they're cheap to make and easy to forget. A month later there are a dozen, each with its own <code>node_modules</code>, and <code>git worktree list</code> won't say which are safe to delete.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🌳</span>
+            <h3>Every worktree, one pane</h3>
+            <p><code>/worktree</code> lists them all: the main one, Claude's own under <code>.claude/worktrees/</code>, and any you made somewhere else on disk.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🕰️</span>
+            <h3>How stale each is</h3>
+            <p>Active, idle, stale or very stale, from the newest of its last commit, its last edit to an uncommitted file, and the last Claude session that ran there. You set the days; 14 to begin with.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">💾</span>
+            <h3>Where the disk went</h3>
+            <p>Each folder's size, a bar of who takes what, the total, and how much of it sits in stale worktrees: "7.1 GB to reclaim". Sort by stalest or by largest.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">👥</span>
+            <h3>Who's using it</h3>
+            <p>"You're here" on the worktree this session runs in, and "in use" on any other a Claude Code session is running in right now, so you don't pull the floor from under one.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🧭</span>
+            <h3>What you'd lose</h3>
+            <p>Press a name for the rest: clean or how many uncommitted changes, commits not yet in <code>origin/main</code>, commits not pushed, and whether the remote branch was deleted, which usually means merged.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🔒</span>
+            <h3>All local</h3>
+            <p>It runs <code>git</code>, <code>du</code> and <code>lsof</code> on your machine and sends nothing anywhere. No model is called, so looking costs you no usage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remove -->
+    <section class="mod mod-alt" id="remove" aria-labelledby="remove-title">
+      <div class="wrap">
+        <h2 id="remove-title" class="center">Nothing goes until you've pressed Remove twice</h2>
+        <p class="section-lede">Remove asks once more and says exactly what goes: the folder and the space it frees, any uncommitted changes, and whether a Claude session would lose its folder.</p>
+        <figure class="shot shot-hero">
+          <div class="shot-frame">
+            <img src="../assets/worktrees/preview-remove.svg" width="1040" height="270" loading="lazy" alt="Remove, asked once more, for two worktrees. feature/rate-limit, stale, 3 weeks ago, 2.9 GB: Remove feature/rate-limit? Deletes the folder, frees 2.9 GB, the branch stays; buttons Remove and Cancel. checkout-redesign, in use, 2.4 GB: Remove checkout-redesign? Deletes the folder, frees 2.4 GB, the branch stays; two warnings, 7 uncommitted changes will be lost and a Claude session is working in it; buttons Discard & remove and Cancel.">
+          </div>
+          <figcaption>A merged branch's worktree, and one you'd want to think twice about.</figcaption>
+        </figure>
+        <dl class="parts">
+          <div><dt><span class="chip">The branch stays</span></dt><dd>Remove runs <code>git worktree remove</code>: the folder goes, the branch and its commits don't. Ignored files in the folder, like build output, <code>node_modules</code> and <code>.env</code>, go with it.</dd></div>
+          <div><dt><span class="chip">Uncommitted changes</span></dt><dd>The question says how many would be lost, and the button becomes <strong>Discard &amp; remove</strong>. Only then is <code>--force</code> used.</dd></div>
+          <div><dt><span class="chip">A session inside</span></dt><dd>Whether a Claude session is working in the worktree is checked again as you press Remove, not taken from the last refresh.</dd></div>
+          <div><dt><span class="chip">Never offered</span></dt><dd>The main worktree holds the repository, so it stays. So does the one this session runs in, and a locked one until you <code>git worktree unlock</code> it.</dd></div>
+          <div><dt><span class="chip">Prune</span></dt><dd>A worktree whose folder you deleted by hand is marked "folder missing", and one press of <strong>Prune</strong> clears it from git's list.</dd></div>
+          <div><dt><span class="chip">/worktree</span></dt><dd>Opens the pane; <kbd>r</kbd> refreshes and measures again, <kbd>s</kbd> changes the order. Where no pane can be drawn, it answers with the same list as text.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap install-inner">
+        <h2 id="install-title">Install in under a minute</h2>
+        <ol class="steps">
+          <li>
+            <p>In a Claude Code terminal session, type this at the prompt:</p>
+            <div class="install-inline install-big">
+              <code>/plugin install worktrees --marketplace aseem-upadhyay/qol-mods</code>
+              <button class="copy" type="button" data-copy="/plugin install worktrees --marketplace aseem-upadhyay/qol-mods">Copy</button>
+            </div>
+          </li>
+          <li><p>Answer <kbd>y</kbd> to add the marketplace, then pick the <strong>user</strong> scope so worktrees loads in every session.</p></li>
+          <li><p>Type <code>/worktree</code> in any repo, and see what's been sitting there.</p></li>
+        </ol>
+        <p class="reqs">Needs macOS or Linux, and <code>git</code>. To show which worktrees a Claude session is running in, it uses <code>lsof</code>: macOS has it, and on Linux everything else still works without it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>worktrees is part of <a href="../">Quality of Life Mods</a> by <a href="https://github.com/aseem-upadhyay">Aseem Upadhyay</a> · <a href="https://github.com/aseem-upadhyay/qol-mods/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/aseem-upadhyay/qol-mods/releases?q=worktrees&amp;expanded=true">Changelog</a></p>
+      <p class="muted">Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+    </div>
+  </footer>
+
+  <script src="../site.js"></script>
+</body>
+</html>

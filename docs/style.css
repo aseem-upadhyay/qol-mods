@@ -524,6 +524,35 @@ kbd {
   object-position: right top;
 }
 
+/* The newest mod's card runs the grid's whole width: its preview beside its words */
+.mod-card-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.mod-card-wide .mod-card-shot {
+  flex: 0 0 56%;
+  height: auto;
+  min-height: 340px;
+  position: relative;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+.mod-card-wide .mod-card-shot img {
+  position: absolute;
+  inset: 0;
+}
+
+.mod-card-wide .mod-card-body {
+  justify-content: center;
+  padding: 32px 36px;
+}
+
+.mod-card-wide .mod-card-more {
+  margin-top: 0;
+}
+
 /* A wide preview shows whole rather than cropped */
 .mod-card-shot .fit-whole {
   object-fit: contain;
@@ -804,6 +833,26 @@ kbd {
 @media (max-width: 760px) {
   .mod-cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mod-card-wide {
+    flex-direction: column;
+  }
+
+  .mod-card-wide .mod-card-shot {
+    flex: none;
+    height: 240px;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mod-card-wide .mod-card-body {
+    padding: 24px 28px 26px;
+  }
+
+  .mod-card-wide .mod-card-more {
+    margin-top: auto;
   }
 }
 

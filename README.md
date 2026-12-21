@@ -17,12 +17,27 @@ Each one adds something the built-in experience doesn't give you.
 
 | Mod | What it does | |
 | --- | --- | --- |
-| **[games](plugins/games)** <sup>new</sup> | A quick game while Claude works: `/games` opens Tetris, Snake, Wordle, 2048 and nine more in a side pane, with milestones and your progress saved | [Website](https://qolmods.dev/games/) |
+| **[worktrees](plugins/worktrees)** <sup>new</sup> | Which worktrees can I delete? `/worktree` lists every git worktree of the repo with how stale it is, its size and who's using it, and removes the ones you're done with, keeping their branches | [Website](https://qolmods.dev/worktrees/) |
+| **[games](plugins/games)** | A quick game while Claude works: `/games` opens Tetris, Snake, Wordle, 2048 and nine more in a side pane, with milestones and your progress saved | [Website](https://qolmods.dev/games/) |
 | **[worklog](plugins/worklog)** | What you did, day by day, across every repo, by PR and branch with the time spent: `/standup` for the meeting, `/worklog` for any day or a week's timesheet | [Website](https://qolmods.dev/worklog/) |
 | **[coach](plugins/coach)** | A weekly coach built from your own sessions: one habit at a time, tips at your level, CLAUDE.md lines and skills worth making | [Website](https://qolmods.dev/coach/) |
 | **[repo-spend](plugins/repo-spend)** | A live bar above the prompt with what the repo has cost you: running total, today, the last 7 days, and this session's burn rate | [Website](https://qolmods.dev/repo-spend/) |
 
 More are on the way. Each mod's README has the full details.
+
+### [worktrees](plugins/worktrees)
+
+Which of these worktrees can I delete? `/worktree` opens a pane with every git worktree of the repo: the main one, Claude's own under `.claude/worktrees/`, and any you made elsewhere. Each has a dot for how stale it is (from its last commit, its last uncommitted edit and its last Claude session), its size on disk, and a mark if this session or another Claude session is running in it. Remove asks once more, saying what goes, then runs `git worktree remove`, so the branch stays. Nothing leaves your machine.
+
+<img src="plugins/worktrees/assets/preview-desktop.svg" alt="The Claude desktop app. On the left Claude is at work in a worktree, running the tests. Docked on the right, the worktrees pane for my-app: 13.5 GB in a bar split by worktree and colored by staleness, and 7 worktrees, 2 stale, 7.1 GB to reclaim. Then each worktree with a dot, its size and a Remove button: main, the main worktree, 1.8 GB; old-experiment, folder missing; spike/graphql, very stale, 3 months ago, 12 changes, 4.2 GB; feature/rate-limit, stale, 3 weeks ago, 2.9 GB, opened to show its path, its last commit and Claude session, and that it is clean with its remote branch deleted; fix/flaky-cart-test, idle, 940 MB; checkout-redesign, in use by another Claude session, 2.4 GB; and claude/upload-retries, marked you're here, 1.3 GB. Below: Refresh, By size and Prune 1." width="100%">
+<p><sub><code>/worktree</code> in the Claude desktop app</sub></p>
+
+<img src="plugins/worktrees/assets/preview-remove.svg" alt="Remove, asked once more, for two worktrees. feature/rate-limit, stale, 3 weeks ago, 2.9 GB: Remove feature/rate-limit? Deletes the folder, frees 2.9 GB, the branch stays; buttons Remove and Cancel. checkout-redesign, in use, 2.4 GB: Remove checkout-redesign? Deletes the folder, frees 2.4 GB, the branch stays; two warnings, 7 uncommitted changes will be lost and a Claude session is working in it; buttons Discard & remove and Cancel." width="100%">
+<p><sub>Remove asks once more, and says what goes</sub></p>
+
+```
+/plugin install worktrees --marketplace aseem-upadhyay/qol-mods
+```
 
 ### [games](plugins/games)
 
