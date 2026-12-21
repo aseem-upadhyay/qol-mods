@@ -236,7 +236,12 @@ function actionsFor($: EngineInterface): PaneActions {
           } else {
             const freed = kb !== null ? `, freeing about ${sizeText(kb)}` : ''
             $.ui.toast(`Removed ${nameOf(w)}${freed}.${w.branch ? ` The branch ${w.branch} is kept.` : ''}`)
-            await update($, sizesAtom, was => Object.fromEntries(Object.entries(was).filter(([p]) => p !== path)))
+            // Its folder is gone from the folders it lay in too: their sizes, measured with it inside, come down by it.
+            await update($, sizesAtom, was => {
+              const gone = was[path] ?? 0
+              const rest = Object.entries(was).filter(([p]) => p !== path)
+              return Object.fromEntries(rest.map(([p, kb]) => [p, kb !== null && path.startsWith(p + '/') ? Math.max(0, kb - gone) : kb]))
+            })
           }
         } catch (error) {
           $.ui.toast(`Couldn’t remove ${nameOf(w)}: ${String(error)}`)

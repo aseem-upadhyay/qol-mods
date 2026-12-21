@@ -22,7 +22,7 @@ const LIST = [
   `worktree ${HERE}\nHEAD ccccccc\nbranch refs/heads/claude/here`,
   `worktree ${HOTFIX}\nHEAD ddddddd\nbranch refs/heads/hotfix`,
   `worktree ${GONE}\nHEAD eeeeeee\nbranch refs/heads/gone\nprunable gitdir file points to non-existent location`,
-].join('\n\n')
+]
 
 /** Each worktree's git facts: commit age in days, status (porcelain v2, NUL-separated), commits past main. */
 const GIT: Record<string, { commitDaysAgo: number; status: string; ahead: number }> = {
@@ -55,6 +55,8 @@ export async function boot($: Engine, on: On, surface: Surface, setup: Setup = {
   const clock = mock.clock(on, { now: NOW })
   mock.env(on, { HOME: '/home/me' })
   const seen: Seen = { argv: [], toasts: [], opened: 0, commands: [] }
+  /** The worktrees removed so far. */
+  const removed: string[] = []
 
   on('process.run', async (_$, e) => {
     const argv = [...e.argv]
@@ -72,9 +74,14 @@ export async function boot($: Engine, on: On, surface: Surface, setup: Setup = {
     const at = argv.indexOf('-C')
     const dir = argv[at + 1] ?? ''
     const sub = argv[at + 2]
-    if (sub === 'worktree' && argv[at + 3] === 'list') return ran(0, LIST + '\n')
+    if (sub === 'worktree' && argv[at + 3] === 'list') {
+      return ran(0, LIST.filter(block => !removed.some(path => block.startsWith(`worktree ${path}\n`))).join('\n\n') + '\n')
+    }
     if (sub === 'worktree' && argv[at + 3] === 'remove') {
-      return setup.removeFails ? ran(128, '', `fatal: ${setup.removeFails}\n`) : ran(0, '')
+      if (setup.removeFails) return ran(128, '', `fatal: ${setup.removeFails}\n`)
+      // git lists it no longer.
+      removed.push(argv[argv.length - 1] ?? '')
+      return ran(0, '')
     }
     if (sub === 'worktree' && argv[at + 3] === 'prune') return ran(0, '')
     if (sub === 'symbolic-ref') return ran(0, 'origin/main\n')
